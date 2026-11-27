@@ -20,7 +20,7 @@ print("=== PHASE 2: SPAWNING DIREWOLF PACKET MODEM ===")
 from . import _direwolf
 
 print("=== PHASE 3: BINDING LINUX TNC INTERFACE ===")
-bash('./sh/3-tnc.sh', args.LOCAL_IP, args.REMOTE_IP, args.NET_IFACE)
+from . import _tnc
 
 print("[✓] Network routing active: $NET_IFACE bound to local $LOCAL_IP -> peer $REMOTE_IP")
 print("=== INFRASTRUCTURE INITIALIZATION COMPLETE ===")
