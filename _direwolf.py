@@ -21,6 +21,7 @@ sleep(2)
 
 # SYSTEM ADJUSTMENT: Automatically reduce audio capture gain to eliminate clipping
 print("[*] Normalizing audio card input mixer level...")
-run(['amixer', '-c', args.AUDIO_IFACE, 'sset', 'Capture', '25%'])
+run(['stty', 'sane'])
+run(['amixer', '-c', args.AUDIO_IFACE[7], 'sset', 'Capture', '25%'])
 
 
