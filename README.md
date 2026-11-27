@@ -21,7 +21,7 @@
 
 - Start the Service
     ```
-    sudo bash start.sh <local_octet> <remote_octet> <audio_card_index>
+    sudo python3 start.py <local_octet> <remote_octet> <audio_card_index>
     ```
 
     - **local_octet:** The last number of your local IP address configuration for this link (e.g., if you want your IP to be 10.0.0.1, enter 1).
