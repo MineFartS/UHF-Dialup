@@ -11,8 +11,8 @@ config = config.replace("plughw:3,0", args.AUDIO_IFACE, 1)
 
 bash(
     "./direwolf/run.sh", '-c', './direwolf-temp.conf',
-    stdout = open("/var/log/direwolf_network.log", 'w'),
     sync = False,
+    log = True,
 )
 print("[✓] Direwolf wrapper initialized background daemon (PID: $!)")
 

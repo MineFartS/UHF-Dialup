@@ -1,20 +1,20 @@
+from . import args, bash, logfile
 from subprocess import run
-from . import args, bash
 from pathlib import Path
 from time import sleep
 
 print("Configuring Serial Link KISS mapping...")
 
-with open("/var/log/tncattach_network.log", 'w') as f:
-    bash(
-        './tncattach/run.sh', "/dev/tnt1", '115200',
-        '-d',
-        '--noipv6',
-        '-m', '496',
-        '-s', "N0CALL",
-        '-t', '600',
-        stdout = f,
-    )
+bash(
+    './tncattach/run.sh', "/dev/tnt1", '115200',
+    '-d',
+    '--noipv6',
+    '-m', '496',
+    '-s', "N0CALL",
+    '-t', '600',
+    sync = False,
+    log = True,
+)
 
 print("[*] Waiting for tncattach to geNET_IFACEnerate $NET_IFACE device entry...")
 iface_path = Path(f'/sys/class/net/{args.NET_IFACE}')
@@ -23,9 +23,8 @@ for _ in range(10):
     sleep(.5)
 else:
     print("[-] ERROR: tncattach failed to create $NET_IFACE interface within 5 seconds.")
-    print("Checking /var/log/tncattach_network.log for details:")
-    logfile = Path("/var/log/tncattach_network.log")
-    print(*logfile.read_text()[-5:])
+    print("Checking /var/log/uhf-dialup.log for details:")
+    print(*logfile.readlines()[-5:])
     exit(1)
 
 # BIND NETWORKING LAYER: Inject the precise point-to-point endpoints

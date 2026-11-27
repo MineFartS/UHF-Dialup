@@ -4,13 +4,22 @@ from os import geteuid
 
 projdir = Path(__file__).parent
 
+logfile = open('/var/log/uhf-dialup.log', 'w')
+
 if geteuid() != 0:
     print("This script requires sudo privileges")
     exit(1)
 
-def bash(*args, sync:bool=True, **kwargs) -> None: 
+def bash(
+    *args,
+    sync:bool = True,
+    log:bool = False,
+    **kwargs
+) -> None: 
     kwargs['args'] = ['sudo', 'bash', *args]
     kwargs['cwd'] = projdir
+    if log:
+        kwargs['stdout'] = logfile
     if sync:
         run(**kwargs, check=True)
     else:
