@@ -1,11 +1,5 @@
-from os.path import dirname
-from subprocess import run
-from os import geteuid
 from sys import argv
-
-if geteuid() != 0:
-    print("This script requires sudo privileges")
-    exit(1)
+from . import bash
 
 if len(argv) != 4:
     print("Usage: sudo bash start.sh <local_octet> <remote_octet> <audio_card_index>")
@@ -16,12 +10,6 @@ LOCAL_IP: str  = f"10.0.0.{argv[1]}"
 REMOTE_IP: str = f"10.0.0.{argv[2]}"
 AUDIO_IFACE: str = f"plughw:{argv[3]},0"
 NET_IFACE = "tnc0"
-
-def bash(*args) -> None: run(
-    args = ['sudo', 'bash', *args],
-    cwd = dirname(__file__),
-    check = True,
-)
 
 bash('stop.sh')
 
