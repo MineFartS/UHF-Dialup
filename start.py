@@ -1,5 +1,6 @@
-from sys import argv
+from .stop import stop_service
 from . import bash, args
+from sys import argv
 
 if len(argv) != 4:
     print("Usage: sudo bash start.sh <local_octet> <remote_octet> <audio_card_index>")
@@ -11,7 +12,7 @@ args.REMOTE_IP: str = f"10.0.0.{argv[2]}"
 args.AUDIO_IFACE: str = f"plughw:{argv[3]},0"
 args.NET_IFACE = "tnc0"
 
-bash('stop.sh')
+stop_service()
 
 print("=== PHASE 1: INITIALIZING VIRTUAL COM PIPELINE ===")
 bash('./tty0tty/start.sh')
