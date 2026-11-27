@@ -4,7 +4,7 @@ from os import geteuid
 
 projdir = Path(__file__).parent
 
-logfile = open('/var/log/uhf-dialup.log', 'w')
+logfile = open('/var/log/uhf-dialup.log', 'a+')
 
 if geteuid() != 0:
     print("This script requires sudo privileges")

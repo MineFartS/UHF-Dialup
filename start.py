@@ -1,5 +1,5 @@
+from . import bash, args, logfile
 from .stop import stop_service
-from . import bash, args
 from sys import argv
 
 if len(argv) != 4:
@@ -11,6 +11,9 @@ args.LOCAL_IP: str  = f"10.0.0.{argv[1]}"
 args.REMOTE_IP: str = f"10.0.0.{argv[2]}"
 args.AUDIO_IFACE: str = f"plughw:{argv[3]},0"
 args.NET_IFACE = "tnc0"
+
+logfile.seek(0)
+logfile.truncate()
 
 stop_service()
 
